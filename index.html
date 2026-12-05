@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lower Esopus Monitoring </title>
 
   <!--link rel="stylesheet" href="style.css"-->
@@ -39,6 +41,7 @@
     .ribbonTabs {
       display: flex;
       align-self: stretch;
+      min-width: 0;
     }
 
     .ribbonTab {
@@ -50,6 +53,7 @@
       font: inherit;
       font-weight: bold;
       cursor: pointer;
+      min-height: 48px;
     }
 
     .ribbonTab:hover,
@@ -73,6 +77,118 @@
 
     .view[hidden] {
       display: none;
+    }
+
+    .communityHeading {
+      margin: 0 0 12px;
+    }
+
+    .communityIntro {
+      max-width: 680px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+      color: #45665d;
+    }
+
+    .communityAlbums {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 24px;
+    }
+
+    .communityAlbum {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid #c1d4ca;
+      border-radius: 6px;
+      background: white;
+      color: #17352d;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .communityAlbum:hover { border-color: #174f42; }
+    .communityAlbum:focus-visible,
+    #communityAlbumsBack:focus-visible { outline: 3px solid #17654e; outline-offset: 4px; }
+
+    .communityAlbum img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #edf5f1;
+    }
+
+    .communityAlbumDetails { display: grid; gap: 8px; padding: 16px; }
+    .communityAlbumName { font-size: 1.1rem; font-weight: bold; overflow-wrap: anywhere; }
+    .communityAlbumLocation, .communityAlbumCount { color: #45665d; line-height: 1.5; }
+
+    #communityAlbumsBack {
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 14px;
+      border: 1px solid #abc1b8;
+      border-radius: 5px;
+      background: white;
+      color: #174f42;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .communityAlbumHeading { margin: 24px 0 8px; overflow-wrap: anywhere; }
+    #communityAlbumMeta { margin: 0 0 24px; line-height: 1.5; color: #45665d; }
+
+    .communityGallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 28px 24px;
+    }
+
+    .communityPhoto {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .communityPhoto a {
+      display: block;
+      background: #edf5f1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .communityPhoto a:focus-visible {
+      outline: 3px solid #17654e;
+      outline-offset: 4px;
+    }
+
+    .communityPhoto img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+    }
+
+    .communityPhoto figcaption {
+      margin-top: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .photoCredit {
+      display: block;
+      margin-top: 5px;
+      color: #45665d;
+      font-size: 0.9rem;
+    }
+
+    .communityEmpty {
+      padding: 24px 0;
+      color: #45665d;
+      border-top: 1px solid #d9e5df;
     }
 
     .informationPanel {
@@ -139,13 +255,64 @@
       margin-bottom: 25px;
     }
 
-    #downloadButton {
+    .exportToolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      padding: 16px 0;
       margin-bottom: 20px;
-      padding: 8px 14px;
+      border-top: 1px solid #d9e5df;
+      border-bottom: 1px solid #d9e5df;
+    }
+
+    .exportScope {
+      flex: 1 1 260px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .exportScope span {
+      display: block;
+      color: #45665d;
+      font-size: 0.95rem;
+    }
+
+    #exportStatus {
+      flex-basis: 100%;
+      min-height: 1.5em;
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: #45665d;
+    }
+
+    #downloadButton,
+    .exportToolbar button,
+    #comparisonPanel button {
+      min-height: 44px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #abc1b8;
+      border-radius: 5px;
+      background: white;
+      color: #174f42;
+      font: inherit;
       cursor: pointer;
     }
 
-    #downloadButton:disabled {
+    #downloadAllButton {
+      color: white;
+      background: #174f42;
+      border-color: #174f42;
+    }
+
+    #downloadButton {
+      margin-bottom: 20px;
+    }
+
+    #downloadButton:disabled,
+    .exportToolbar button:disabled,
+    #comparisonPanel button:disabled {
       cursor: not-allowed;
       opacity: 0.5;
     }
@@ -220,7 +387,119 @@
       height: 350px;
     }
 
-    @media (max-width: 680px) {
+    [hidden] {
+      display: none !important;
+    }
+
+    .monitoringModes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border: 0;
+      padding: 0;
+      margin: 0 0 24px;
+    }
+
+    .monitoringModes legend {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .monitoringModes label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 8px 14px;
+      border: 1px solid #abc1b8;
+      border-radius: 5px;
+      cursor: pointer;
+      background: white;
+    }
+
+    .monitoringModes label:has(input:checked) {
+      background: #e3f0e9;
+      border-color: #174f42;
+    }
+
+    .monitoringModes input,
+    .comparisonSites input {
+      accent-color: #174f42;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    #comparisonPanel h2 { margin-top: 0; }
+
+    .comparisonControls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .comparisonControls > label {
+      display: grid;
+      gap: 8px;
+      flex: 1 1 175px;
+      min-width: 0;
+      font-weight: bold;
+    }
+
+    .comparisonControls select,
+    .comparisonControls input {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      box-sizing: border-box;
+      border: 1px solid #abc1b8;
+      border-radius: 5px;
+      padding: 8px;
+      font: inherit;
+      color: #17352d;
+      background: white;
+    }
+
+    .comparisonSites {
+      border: 0;
+      padding: 0;
+      margin: 24px 0 16px;
+    }
+
+    .comparisonSites legend { font-weight: bold; margin-bottom: 8px; }
+
+    #comparisonSites { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+    #comparisonSites label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .comparisonActions { display: flex; flex-wrap: wrap; gap: 12px; }
+    #compareButton { background: #174f42; color: white; border-color: #174f42; }
+    #comparisonStatus { min-height: 1.5em; line-height: 1.5; color: #45665d; }
+    .comparisonPlot { position: relative; height: 360px; width: 100%; margin: 24px 0; }
+    .comparisonSummary { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .comparisonSummary caption { text-align: left; font-weight: bold; margin-bottom: 12px; }
+    .comparisonSummary th, .comparisonSummary td {
+      text-align: left;
+      padding: 12px 8px;
+      border-bottom: 1px solid #d9e5df;
+      overflow-wrap: anywhere;
+    }
+    .comparisonSummary th { font-weight: bold; }
+
+    @media (max-width: 600px) {
+      .comparisonPlot { height: 300px; }
+      .comparisonControls > label { flex-basis: 100%; }
+    }
+
+    @media (max-width: 1000px) {
       .topRibbon {
         display: block;
         padding: 0;
@@ -236,8 +515,11 @@
 
       .ribbonTab {
         flex: 1;
+        min-width: 0;
         min-height: 48px;
         padding: 8px 12px;
+        overflow-wrap: anywhere;
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -246,7 +528,7 @@
 <body>
   <header class="topRibbon">
     <p class="ribbonBrand">Lower Esopus Monitoring</p>
-    <nav class="ribbonTabs" aria-label="Main sections">
+    <nav class="ribbonTabs" role="tablist" aria-label="Main sections">
       <button
         class="ribbonTab active"
         id="dataTab"
@@ -259,11 +541,23 @@
       </button>
       <button
         class="ribbonTab"
+        id="communityTab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="communityView"
+        tabindex="-1"
+      >
+        Community
+      </button>
+      <button
+        class="ribbonTab"
         id="informationTab"
         type="button"
         role="tab"
         aria-selected="false"
         aria-controls="informationView"
+        tabindex="-1"
       >
         Volunteer Training & Information
       </button>
@@ -272,13 +566,27 @@
 
   <main>
   <section class="view" id="dataView" role="tabpanel" aria-labelledby="dataTab">
-  <h1>Lower Esopus Monitoring Map</h1>
+  <h1>Lower Esopus Monitoring</h1>
 
+  <div class="exportToolbar" role="group" aria-label="All-site data export">
+    <p class="exportScope"><strong>All sites: A-G</strong><span>Flow and water quality, full history</span></p>
+    <button id="downloadAllButton" type="button">Download all sites (CSV)</button>
+    <button id="cancelExportButton" type="button" hidden>Cancel export</button>
+    <p id="exportStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  <fieldset class="monitoringModes">
+    <legend>Monitoring view</legend>
+    <label><input id="singleSiteMode" type="radio" name="monitoringMode" value="single" aria-controls="singleSitePanel" checked>Site map</label>
+    <label><input id="compareSitesMode" type="radio" name="monitoringMode" value="compare" aria-controls="comparisonPanel">Compare sites</label>
+  </fieldset>
+
+  <div id="singleSitePanel">
   <div id="map"></div>
 
   <h2 id="dataTitle">Select a station and data type from the map</h2>
 
-  <button id="downloadButton" disabled>Download Data</button>
+  <button id="downloadButton" type="button" disabled>Download site CSV</button>
 
   <div id="timeControls" hidden>
     <label>
@@ -296,6 +604,49 @@
   <div id="qualityControls"></div>
 
   <div id="chartsContainer"></div>
+  </div>
+
+  <section id="comparisonPanel" aria-labelledby="comparisonTitle" hidden>
+    <h2 id="comparisonTitle">Compare sites</h2>
+    <div class="comparisonControls">
+      <label>Measurement<select id="comparisonMeasurement"></select></label>
+      <label>Start date<input id="comparisonStart" type="date"></label>
+      <label>End date<input id="comparisonEnd" type="date"></label>
+      <button id="comparisonResetDates" type="button">All dates</button>
+    </div>
+    <fieldset class="comparisonSites">
+      <legend>Sites</legend>
+      <div id="comparisonSites"></div>
+    </fieldset>
+    <div class="comparisonActions">
+      <button id="compareButton" type="button">Compare sites</button>
+      <button id="cancelComparisonButton" type="button" hidden>Cancel</button>
+      <button id="downloadComparisonButton" type="button" disabled>Download comparison CSV</button>
+    </div>
+    <p id="comparisonStatus" role="status" aria-live="polite" aria-atomic="true">Comparison not loaded.</p>
+    <div id="comparisonPlot" class="comparisonPlot" hidden>
+      <canvas id="comparisonCanvas" role="img" aria-label="Site comparison chart" aria-describedby="comparisonStatus"></canvas>
+    </div>
+    <table id="comparisonSummary" class="comparisonSummary" hidden>
+      <caption id="comparisonCaption">Readings in selected date range</caption>
+      <thead><tr><th scope="col">Site</th><th scope="col">Readings</th><th scope="col">Missing</th></tr></thead>
+      <tbody id="comparisonSummaryRows"></tbody>
+    </table>
+  </section>
+  </section>
+
+  <section class="view" id="communityView" role="tabpanel" aria-labelledby="communityTab" tabindex="0" hidden>
+    <h1 class="communityHeading">Community Involvement</h1>
+    <p class="communityIntro">Neighbors and volunteers taking part in sampling and caring for the Lower Esopus.</p>
+    <p class="communityEmpty" id="communityEmpty">Community photo albums are coming soon.</p>
+    <div class="communityAlbums" id="communityAlbums"></div>
+    <section id="communityAlbumView" aria-labelledby="communityAlbumTitle" hidden>
+      <button id="communityAlbumsBack" type="button">All albums</button>
+      <h2 class="communityAlbumHeading" id="communityAlbumTitle" tabindex="-1"></h2>
+      <p id="communityAlbumMeta"></p>
+      <p class="communityEmpty" id="communityPhotoEmpty" hidden>No photos in this album yet.</p>
+      <div class="communityGallery" id="communityGallery"></div>
+    </section>
   </section>
 
   <section
@@ -364,28 +715,222 @@
     var currentStationName = '';
     var currentDataType = '';
     var charts = [];
+    var exportController = null;
+    var comparisonController = null;
+    var comparisonChart = null;
+    var comparisonData = [];
+    var comparisonSiteInputs = [];
+    var comparisonMeasurements = [
+      { header: 'pH', type: 'water_quality' },
+      { header: 'Flow (ft3/s)', type: 'flow' },
+      { header: 'Conductivity (uS/cm)', type: 'water_quality' },
+      { header: 'Temperature (C)', type: 'water_quality' },
+      { header: 'Dissolved oxygen (mg/L)', type: 'water_quality' },
+      { header: 'Turbidity (NTU)', type: 'water_quality' },
+      { header: 'Chlorine (mg/L)', type: 'water_quality' }
+    ];
 
     function showView(viewName) {
-      var showData = viewName === 'data';
-      var dataView = document.getElementById('dataView');
-      var informationView = document.getElementById('informationView');
-      var dataTab = document.getElementById('dataTab');
-      var informationTab = document.getElementById('informationTab');
+      if (['data', 'community', 'information'].indexOf(viewName) === -1) return;
+      ['data', 'community', 'information'].forEach(function (name) {
+        var selected = name === viewName;
+        var tab = document.getElementById(name + 'Tab');
+        document.getElementById(name + 'View').hidden = !selected;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
 
-      dataView.hidden = !showData;
-      informationView.hidden = showData;
-
-      dataTab.classList.toggle('active', showData);
-      informationTab.classList.toggle('active', !showData);
-      dataTab.setAttribute('aria-selected', String(showData));
-      informationTab.setAttribute('aria-selected', String(!showData));
-
-      if (showData) {
+      if (viewName === 'data') {
         window.setTimeout(function () {
-          map.invalidateSize();
+          if (map) map.invalidateSize();
+          if (comparisonChart) comparisonChart.resize();
         }, 0);
       }
     }
+
+    var sectionNames = ['data', 'community', 'information'];
+    sectionNames.forEach(function (name, index) {
+      var tab = document.getElementById(name + 'Tab');
+      tab.addEventListener('click', function () { showView(name); });
+      tab.addEventListener('keydown', function (event) {
+        var next;
+        if (event.key === 'ArrowRight') next = (index + 1) % sectionNames.length;
+        else if (event.key === 'ArrowLeft') next = (index + sectionNames.length - 1) % sectionNames.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = sectionNames.length - 1;
+        else return;
+        event.preventDefault();
+        showView(sectionNames[next]);
+        document.getElementById(sectionNames[next] + 'Tab').focus();
+      });
+    });
+
+    // Photo credits can be added with an optional credit field.
+    var communityPhotos = [
+      {
+        src: 'images/community/sampling-briefing.jpg',
+        thumbnail: 'images/community/sampling-briefing-thumb.jpg',
+        alt: 'Participants standing in a group while an instructor discusses field sampling.',
+        caption: 'Sampling briefing'
+      },
+      {
+        src: 'images/community/collecting-water.jpg',
+        thumbnail: 'images/community/collecting-water-thumb.jpg',
+        alt: 'A participant collects a water sample at the river edge while the group watches from the bank.',
+        caption: 'Collecting samples'
+      },
+      {
+        src: 'images/community/examining-sample.jpg',
+        thumbnail: 'images/community/examining-sample-thumb.jpg',
+        alt: 'Participants examine a sample bottle beside water-testing equipment at a picnic table.',
+        caption: 'Examining a sample'
+      },
+      {
+        src: 'images/community/testing-together.jpg',
+        thumbnail: 'images/community/testing-together-thumb.jpg',
+        alt: 'A group gathers around sample bottles, test kits and recording sheets under an outdoor pavilion.',
+        caption: 'Testing together'
+      },
+      {
+        src: 'images/community/recording-results.jpg',
+        thumbnail: 'images/community/recording-results-thumb.jpg',
+        alt: 'Participants use a testing kit and record observations at an outdoor table.',
+        caption: 'Recording results'
+      },
+      {
+        src: 'images/community/logging-data.jpg',
+        thumbnail: 'images/community/logging-data-thumb.jpg',
+        alt: 'Community volunteers gather around a tablet and sampling records at a picnic table under a pavilion at Marbletown Park.',
+        caption: 'Logging data'
+      },
+      {
+        src: 'images/community/field-testing-station.jpg',
+        thumbnail: 'images/community/field-testing-station-thumb.jpg',
+        alt: 'Participants test a sample and take notes at a table beside a vehicle with sampling supplies.',
+        caption: 'Field testing'
+      }
+    ];
+
+    var communityAlbums = [
+      {
+        id: 'first-meeting-marbletown-park',
+        title: 'First Community Meeting',
+        location: 'Marbletown Park',
+        cover: 'images/community/logging-data-thumb.jpg',
+        photos: communityPhotos
+      }
+    ];
+    var selectedCommunityAlbumId = null;
+    var communityAlbumButtons = Object.create(null);
+
+    function renderCommunityAlbums() {
+      var list = document.getElementById('communityAlbums');
+      list.replaceChildren();
+      list.hidden = false;
+      document.getElementById('communityAlbumView').hidden = true;
+      document.getElementById('communityEmpty').hidden = communityAlbums.length > 0;
+      selectedCommunityAlbumId = null;
+      communityAlbumButtons = Object.create(null);
+      renderCommunityPhotos([]);
+      communityAlbums.forEach(function (album) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'communityAlbum';
+        button.setAttribute('aria-controls', 'communityAlbumView');
+        var cover = album.cover || (album.photos[0] && (album.photos[0].thumbnail || album.photos[0].src));
+        if (cover) {
+          var img = document.createElement('img');
+          img.src = cover;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.width = 900;
+          img.height = 675;
+          button.appendChild(img);
+        }
+        var details = document.createElement('span');
+        details.className = 'communityAlbumDetails';
+        var title = document.createElement('span');
+        title.className = 'communityAlbumName';
+        title.textContent = album.title;
+        var location = document.createElement('span');
+        location.className = 'communityAlbumLocation';
+        location.textContent = album.location || '';
+        var count = document.createElement('span');
+        count.className = 'communityAlbumCount';
+        count.textContent = album.photos.length + (album.photos.length === 1 ? ' photo' : ' photos');
+        details.appendChild(title);
+        details.appendChild(location);
+        details.appendChild(count);
+        button.appendChild(details);
+        button.addEventListener('click', function () { openCommunityAlbum(album.id); });
+        communityAlbumButtons[album.id] = button;
+        list.appendChild(button);
+      });
+    }
+
+    function openCommunityAlbum(id) {
+      var album = communityAlbums.find(function (item) { return item.id === id; });
+      if (!album) return;
+      selectedCommunityAlbumId = id;
+      document.getElementById('communityAlbums').hidden = true;
+      document.getElementById('communityEmpty').hidden = true;
+      document.getElementById('communityAlbumView').hidden = false;
+      document.getElementById('communityAlbumTitle').textContent = album.title;
+      document.getElementById('communityAlbumMeta').textContent =
+        (album.location ? album.location + '. ' : '') + album.photos.length + (album.photos.length === 1 ? ' photo' : ' photos');
+      renderCommunityPhotos(album.photos);
+      document.getElementById('communityAlbumTitle').focus();
+    }
+
+    function closeCommunityAlbum() {
+      var button = communityAlbumButtons[selectedCommunityAlbumId];
+      document.getElementById('communityAlbumView').hidden = true;
+      document.getElementById('communityAlbums').hidden = false;
+      selectedCommunityAlbumId = null;
+      renderCommunityPhotos([]);
+      if (button) button.focus();
+    }
+
+    function renderCommunityPhotos(photos) {
+      var gallery = document.getElementById('communityGallery');
+      gallery.replaceChildren();
+      document.getElementById('communityPhotoEmpty').hidden = photos.length > 0;
+      photos.forEach(function (photo) {
+        var figure = document.createElement('figure');
+        figure.className = 'communityPhoto';
+        var link = document.createElement('a');
+        link.href = photo.src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', 'Open full photo: ' + photo.alt);
+        var img = document.createElement('img');
+        img.src = photo.thumbnail || photo.src;
+        img.alt = photo.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 1200;
+        img.height = 900;
+        link.appendChild(img);
+        figure.appendChild(link);
+        if (photo.caption || photo.credit) {
+          var caption = document.createElement('figcaption');
+          caption.textContent = photo.caption || '';
+          if (photo.credit) {
+            var credit = document.createElement('span');
+            credit.className = 'photoCredit';
+            credit.textContent = 'Photo: ' + photo.credit;
+            caption.appendChild(credit);
+          }
+          figure.appendChild(caption);
+        }
+        gallery.appendChild(figure);
+      });
+    }
+
+    document.getElementById('communityAlbumsBack').addEventListener('click', closeCommunityAlbum);
+    renderCommunityAlbums();
 
     var stations = [
       { id: 'station1', name: 'Site A', lat: 41.929348, lng: -74.202132 },
@@ -396,6 +941,8 @@
       { id: 'station6', name: 'Site F', lat: 42.020085, lng: -73.996887 },
       { id: 'station7', name: 'Site G', lat: 42.038192, lng: -73.971289 }
     ];
+
+    initializeComparison();
 
     var map = L.map('map').setView([41.95, -74.068], 11);
 
@@ -789,25 +1336,397 @@
         return;
       }
 
-      var csvContent = currentRows.map(function (row) {
-        return row.map(function (cell) {
-          return '"' + String(cell).replace(/"/g, '""') + '"';
-        }).join(',');
-      }).join('\n');
+      saveCsv(currentRows, currentFileName);
+    }
 
-      var blob = new Blob([csvContent], {
+    function csvText(rows) {
+      return '\uFEFF' + rows.map(function (row) {
+        return row.map(function (cell) {
+          var value = cell == null ? '' : String(cell);
+          // Keep spreadsheet programs from executing text cells as formulas.
+          if (typeof cell === 'string' && /^[\s\uFEFF]*[=+@-]/.test(value)) value = "'" + value;
+          return '"' + value.replace(/"/g, '""') + '"';
+        }).join(',');
+      }).join('\r\n');
+    }
+
+    function saveCsv(rows, filename) {
+      var blob = new Blob([csvText(rows)], {
         type: 'text/csv;charset=utf-8;'
       });
-
       var url = URL.createObjectURL(blob);
-
       var link = document.createElement('a');
       link.href = url;
-      link.download = currentFileName;
+      link.download = filename;
+      document.body.appendChild(link);
       link.click();
-
-      URL.revokeObjectURL(url);
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
     }
+
+    function initializeComparison() {
+      var measurement = document.getElementById('comparisonMeasurement');
+      comparisonMeasurements.forEach(function (item) {
+        var option = document.createElement('option');
+        option.value = item.header;
+        option.textContent = item.header;
+        measurement.appendChild(option);
+      });
+      measurement.value = 'pH';
+      measurement.addEventListener('change', function () { invalidateComparison(); });
+      stations.forEach(function (station, index) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.value = station.id;
+        input.checked = index < 2;
+        input.addEventListener('change', function () { invalidateComparison(); });
+        var name = document.createElement('span');
+        name.textContent = station.name;
+        label.appendChild(input);
+        label.appendChild(name);
+        document.getElementById('comparisonSites').appendChild(label);
+        comparisonSiteInputs.push(input);
+      });
+      ['singleSiteMode', 'compareSitesMode'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', function () {
+          var comparing = document.getElementById('compareSitesMode').checked;
+          document.getElementById('singleSitePanel').hidden = comparing;
+          document.getElementById('comparisonPanel').hidden = !comparing;
+          window.setTimeout(function () {
+            if (!comparing && map) {
+              map.invalidateSize();
+              charts.forEach(function (chart) { chart.resize(); });
+            }
+            if (comparing && comparisonChart) comparisonChart.resize();
+          }, 0);
+        });
+      });
+      ['comparisonStart', 'comparisonEnd'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', renderComparison);
+      });
+      document.getElementById('comparisonResetDates').addEventListener('click', function () {
+        document.getElementById('comparisonStart').value = '';
+        document.getElementById('comparisonEnd').value = '';
+        renderComparison();
+      });
+      document.getElementById('compareButton').addEventListener('click', loadComparison);
+      document.getElementById('cancelComparisonButton').addEventListener('click', function () {
+        invalidateComparison('Comparison canceled.');
+      });
+      document.getElementById('downloadComparisonButton').addEventListener('click', downloadComparisonData);
+    }
+
+    function selectedComparisonSites() {
+      return stations.filter(function (station) {
+        return comparisonSiteInputs.some(function (input) { return input.checked && input.value === station.id; });
+      });
+    }
+
+    function clearComparisonDisplay() {
+      if (comparisonChart) comparisonChart.destroy();
+      comparisonChart = null;
+      document.getElementById('comparisonPlot').hidden = true;
+      document.getElementById('comparisonSummary').hidden = true;
+      document.getElementById('comparisonSummaryRows').replaceChildren();
+      document.getElementById('downloadComparisonButton').disabled = true;
+    }
+
+    function invalidateComparison(message) {
+      if (comparisonController) comparisonController.abort();
+      comparisonController = null;
+      comparisonData = [];
+      clearComparisonDisplay();
+      var tooFew = selectedComparisonSites().length < 2;
+      document.getElementById('compareButton').disabled = tooFew;
+      document.getElementById('cancelComparisonButton').hidden = true;
+      document.getElementById('comparisonStatus').textContent = tooFew ?
+        'At least two sites are required for comparison.' : message || 'Comparison not loaded.';
+    }
+
+    function comparisonTime(value) {
+      // Use a timezone-neutral axis for recorded local times, not the viewer's timezone.
+      var match = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
+      if (!match) return NaN;
+      var parts = [Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4] || 0), Number(match[5] || 0), Number(match[6] || 0)];
+      var time = Date.UTC.apply(null, parts);
+      var date = new Date(time);
+      if (date.getUTCFullYear() !== parts[0] || date.getUTCMonth() !== parts[1] ||
+          date.getUTCDate() !== parts[2] || date.getUTCHours() !== parts[3] ||
+          date.getUTCMinutes() !== parts[4] || date.getUTCSeconds() !== parts[5]) return NaN;
+      return time;
+    }
+
+    function projectComparison(datasets, header, start, end) {
+      var startTime = start ? comparisonTime(start) : -Infinity;
+      var endTime = end ? comparisonTime(end) + 86400000 - 1 : Infinity;
+      if (Number.isNaN(startTime) || Number.isNaN(endTime) || startTime > endTime) {
+        return { error: 'Enter a valid date range with the start date on or before the end date.' };
+      }
+      var model = { series: [], count: 0, invalidDates: 0, csv: [['Site', 'Site ID', 'Sample time (recorded local)', header]] };
+      datasets.forEach(function (dataset) {
+        var index = dataset.rows[0].indexOf(header, 1);
+        var series = { station: dataset.station, available: index !== -1, points: [], count: 0, missing: 0 };
+        if (series.available) {
+          dataset.rows.slice(1).forEach(function (row) {
+            var time = comparisonTime(row[0]);
+            if (!Number.isFinite(time)) { model.invalidDates++; return; }
+            if (time < startTime || time > endTime) return;
+            var value = chartValue(row[index]);
+            series.points.push({ x: time, y: value, sampleTime: row[0] });
+            if (value === null) series.missing++;
+            else series.count++;
+          });
+          series.points.sort(function (a, b) { return a.x - b.x; });
+          series.points.forEach(function (point) {
+            model.csv.push([dataset.station.name, dataset.station.id, point.sampleTime, point.y]);
+          });
+        }
+        model.count += series.count;
+        model.series.push(series);
+      });
+      return model;
+    }
+
+    function currentComparisonModel() {
+      return projectComparison(comparisonData, document.getElementById('comparisonMeasurement').value,
+        document.getElementById('comparisonStart').value, document.getElementById('comparisonEnd').value);
+    }
+
+    async function loadComparison() {
+      if (comparisonController) return;
+      var selected = selectedComparisonSites();
+      if (selected.length < 2) { invalidateComparison(); return; }
+      var measurement = comparisonMeasurements.find(function (item) {
+        return item.header === document.getElementById('comparisonMeasurement').value;
+      });
+      if (!measurement) return;
+      var model = currentComparisonModel();
+      if (model.error) { document.getElementById('comparisonStatus').textContent = model.error; return; }
+      comparisonData = [];
+      clearComparisonDisplay();
+      var controller = new AbortController();
+      comparisonController = controller;
+      document.getElementById('compareButton').disabled = true;
+      document.getElementById('cancelComparisonButton').hidden = false;
+      var siteName = '';
+      try {
+        if (!scriptUrl) throw new Error('The monitoring data connection is not configured.');
+        var datasets = [];
+        for (var station of selected) {
+          siteName = station.name;
+          document.getElementById('comparisonStatus').textContent = 'Loading ' + siteName +
+            ' (' + (datasets.length + 1) + ' of ' + selected.length + ')...';
+          var rows = await fetchPublicRows(station, measurement.type, controller.signal);
+          controller.signal.throwIfAborted();
+          datasets.push({ station: station, rows: rows });
+        }
+        if (comparisonController !== controller) return;
+        comparisonData = datasets;
+        renderComparison();
+      } catch (error) {
+        if (comparisonController !== controller) return;
+        document.getElementById('comparisonStatus').textContent = 'Could not compare' +
+          (siteName ? ' ' + siteName : '') + ': ' + error.message + ' No partial comparison shown.';
+      } finally {
+        if (comparisonController === controller) {
+          comparisonController = null;
+          document.getElementById('compareButton').disabled = selectedComparisonSites().length < 2;
+          document.getElementById('cancelComparisonButton').hidden = true;
+        }
+      }
+    }
+
+    function renderComparison() {
+      clearComparisonDisplay();
+      if (!comparisonData.length) return;
+      var header = document.getElementById('comparisonMeasurement').value;
+      var model = currentComparisonModel();
+      var status = document.getElementById('comparisonStatus');
+      if (model.error) { status.textContent = model.error; return; }
+      var colors = ['#0072b2', '#d55e00', '#009e73', '#cc79a7', '#796b00', '#6b4c9a', '#333333'];
+      var dashes = [[], [8, 4], [3, 3], [10, 3, 2, 3], [12, 4], [2, 5], [8, 3, 3, 3]];
+      var datasets = [];
+      model.series.forEach(function (series) {
+        var tr = document.createElement('tr');
+        [series.station.name, series.available ? String(series.count) : 'Not collected',
+          series.available ? String(series.missing) : '-'].forEach(function (value, index) {
+          var cell = document.createElement(index === 0 ? 'th' : 'td');
+          if (index === 0) cell.setAttribute('scope', 'row');
+          cell.textContent = value;
+          tr.appendChild(cell);
+        });
+        document.getElementById('comparisonSummaryRows').appendChild(tr);
+        var index = stations.findIndex(function (station) { return station.id === series.station.id; });
+        datasets.push({ label: series.station.name, data: series.points, borderColor: colors[index],
+          backgroundColor: colors[index], borderDash: dashes[index], borderWidth: 2,
+          pointRadius: 3, pointHoverRadius: 6, tension: 0, spanGaps: false });
+      });
+      document.getElementById('comparisonCaption').textContent = header + ' - readings in selected date range';
+      document.getElementById('comparisonSummary').hidden = false;
+      var unavailable = model.series.filter(function (series) { return !series.available; }).map(function (series) { return series.station.name; });
+      status.textContent = model.count ? model.count + (model.count === 1 ? ' reading' : ' readings') +
+        ' across ' + model.series.length + ' selected sites.' : 'No readings are available for this measurement and date range.';
+      if (unavailable.length) status.textContent += ' Measurement not collected: ' + unavailable.join(', ') + '.';
+      if (model.invalidDates) status.textContent += ' Excluded records with invalid sample times: ' + model.invalidDates + '.';
+      document.getElementById('downloadComparisonButton').disabled = model.count === 0;
+      if (!model.count) return;
+      if (typeof Chart !== 'function') {
+        status.textContent += ' The chart library is unavailable; the summary and CSV are still available.';
+        return;
+      }
+      document.getElementById('comparisonPlot').hidden = false;
+      document.getElementById('comparisonCanvas').setAttribute('aria-label', header + ' by recorded local sample time for ' +
+        model.series.map(function (series) { return series.station.name; }).join(', '));
+      try {
+        comparisonChart = new Chart(document.getElementById('comparisonCanvas'), {
+          type: 'line', data: { datasets: datasets },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            interaction: { mode: 'nearest', intersect: false },
+            plugins: { tooltip: { callbacks: {
+              title: function (items) { return items.length ? items[0].raw.sampleTime.replace('T', ' ') : ''; }
+            } } },
+            scales: {
+              x: { type: 'linear', title: { display: true, text: 'Sample time (recorded local)' },
+                ticks: { maxTicksLimit: 6, callback: function (value) {
+                  var text = new Date(value).toISOString();
+                  return this.max - this.min < 172800000 ? [text.slice(0, 10), text.slice(11, 16)] : text.slice(0, 10);
+                } } },
+              y: { title: { display: true, text: header } }
+            }
+          }
+        });
+      } catch (error) {
+        document.getElementById('comparisonPlot').hidden = true;
+        status.textContent += ' The chart could not be displayed; the summary and CSV are still available.';
+      }
+    }
+
+    function downloadComparisonData() {
+      if (!comparisonData.length || comparisonController) return;
+      var model = currentComparisonModel();
+      if (model.error || !model.count) return;
+      saveCsv(model.csv, 'lower-esopus_comparison_' +
+        document.getElementById('comparisonMeasurement').value.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '') + '.csv');
+    }
+
+    async function fetchPublicRows(station, dataType, signal) {
+      for (var attempt = 0; attempt < 3; attempt++) {
+        signal.throwIfAborted();
+        var controller = new AbortController();
+        var timedOut = false;
+        var abortRequest = function () { controller.abort(); };
+        signal.addEventListener('abort', abortRequest, { once: true });
+        var timeout = window.setTimeout(function () {
+          timedOut = true;
+          controller.abort();
+        }, 30000);
+        var retry = false;
+        try {
+          var response = await fetch(scriptUrl + '?station=' + encodeURIComponent(station.id) +
+            '&type=' + encodeURIComponent(dataType), {
+            credentials: 'omit', cache: 'no-store', signal: controller.signal
+          });
+          retry = response.status === 429 || response.status === 503;
+          if (!response.ok) throw new Error('Data service status: ' + response.status);
+          var rows = await response.json();
+          if (!Array.isArray(rows)) {
+            var message = rows && rows.error || 'Unexpected response from the data service.';
+            retry = /in progress|busy/i.test(message);
+            throw new Error(message);
+          }
+          if (!rows.length || !Array.isArray(rows[0]) || rows[0].length < 2 ||
+              !rows[0].every(function (header) { return typeof header === 'string' && header.trim(); }) ||
+              new Set(rows[0]).size !== rows[0].length ||
+              !rows.every(function (row) {
+                return Array.isArray(row) && row.length === rows[0].length && row.every(function (cell) {
+                  return cell == null || typeof cell === 'string' ||
+                    (typeof cell === 'number' && Number.isFinite(cell));
+                });
+              })) throw new Error('Invalid data columns.');
+          return rows;
+        } catch (error) {
+          signal.throwIfAborted();
+          if (timedOut) throw new Error('The data service took too long to respond. Please try again.');
+          if (!retry || attempt === 2) throw error;
+        } finally {
+          window.clearTimeout(timeout);
+          signal.removeEventListener('abort', abortRequest);
+        }
+        await new Promise(function (resolve) { window.setTimeout(resolve, 750 * (attempt + 1)); });
+      }
+    }
+
+    function combineSiteData(datasets) {
+      var headers = [];
+      datasets.forEach(function (dataset) {
+        dataset.rows[0].slice(1).forEach(function (header) {
+          if (headers.indexOf(header) === -1) headers.push(header);
+        });
+      });
+      var combined = [['Site', 'Site ID', 'Data type', 'Sample time (recorded local)'].concat(headers)];
+      // Flow and quality stay separate: timestamps alone are not unique record IDs.
+      datasets.forEach(function (dataset) {
+        var indexes = headers.map(function (header) { return dataset.rows[0].indexOf(header, 1); });
+        dataset.rows.slice(1).forEach(function (row) {
+          combined.push([dataset.station.name, dataset.station.id, dataset.label, row[0]].concat(
+            indexes.map(function (index) { return index === -1 ? null : row[index]; })
+          ));
+        });
+      });
+      return combined;
+    }
+
+    async function downloadAllSiteData() {
+      if (exportController) return;
+      exportController = new AbortController();
+      var signal = exportController.signal;
+      var button = document.getElementById('downloadAllButton');
+      var cancel = document.getElementById('cancelExportButton');
+      var status = document.getElementById('exportStatus');
+      button.disabled = true;
+      cancel.hidden = false;
+      var activeDataset = '';
+      try {
+        if (!scriptUrl) throw new Error('The monitoring data connection is not configured.');
+        var datasets = [];
+        var types = [{ id: 'flow', label: 'Flow' }, { id: 'water_quality', label: 'Water quality' }];
+        // Sequential reads avoid competing for the upload service's script lock.
+        for (var station of stations) {
+          for (var type of types) {
+            activeDataset = station.name + ' ' + type.label.toLowerCase();
+            status.textContent = 'Loading ' + activeDataset + ' (' + (datasets.length + 1) +
+              ' of ' + (stations.length * types.length) + ')...';
+            var rows = await fetchPublicRows(station, type.id, signal);
+            signal.throwIfAborted();
+            datasets.push({ station: station, label: type.label, rows: rows });
+          }
+        }
+        var combined = combineSiteData(datasets);
+        var count = combined.length - 1;
+        if (!count) {
+          status.textContent = 'All ' + stations.length + ' sites checked. No public records are available yet.';
+          return;
+        }
+        saveCsv(combined, 'lower-esopus_all-sites_' + new Date().toISOString().slice(0, 10) + '.csv');
+        status.textContent = 'CSV prepared: ' + count + (count === 1 ? ' record' : ' records') + ' across ' + stations.length +
+          ' sites, full history. Includes all publicly available flow and water-quality readings.';
+      } catch (error) {
+        status.textContent = signal.aborted ? 'Export canceled. No file downloaded.' :
+          'Export failed' + (activeDataset ? ' at ' + activeDataset : '') + ': ' + error.message +
+          ' No file downloaded. Please try again.';
+      } finally {
+        exportController = null;
+        button.disabled = false;
+        cancel.hidden = true;
+      }
+    }
+
+    document.getElementById('downloadAllButton').addEventListener('click', downloadAllSiteData);
+    document.getElementById('cancelExportButton').addEventListener('click', function () {
+      if (exportController) exportController.abort();
+    });
 
     document
       .getElementById('downloadButton')
@@ -832,17 +1751,6 @@
         refreshChartsForTimeRange();
       });
 
-    document
-      .getElementById('dataTab')
-      .addEventListener('click', function () {
-        showView('data');
-      });
-
-    document
-      .getElementById('informationTab')
-      .addEventListener('click', function () {
-        showView('information');
-      });
   </script>
 </body>
 </html>
